@@ -1,6 +1,5 @@
 import { Server } from "socket.io"
 
-
 let connections = {}
 let messages = {}
 let timeOnline = {}
@@ -117,4 +116,3 @@ export const connectToSocket = (server) => {
 
     return io;
 }
-

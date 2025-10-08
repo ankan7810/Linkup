@@ -67,7 +67,6 @@ export default function VideoMeetComponent() {
     useEffect(() => {
         console.log("HELLO")
         getPermissions();
-
     })
 
     let getDislayMedia = () => {
@@ -128,17 +127,12 @@ export default function VideoMeetComponent() {
 
         }
 
-
     }, [video, audio])
     let getMedia = () => {
         setVideo(videoAvailable);
         setAudio(audioAvailable);
         connectToSocketServer();
-
     }
-
-
-
 
     let getUserMediaSuccess = (stream) => {
         try {

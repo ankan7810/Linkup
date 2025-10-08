@@ -1,15 +1,15 @@
 import httpStatus from "http-status";
 import { User } from "../models/user.model.js";
 import bcrypt, { hash } from "bcrypt"
-
 import crypto from "crypto"
 import { Meeting } from "../models/meeting.model.js";
+
 const login = async (req, res) => {
 
     const { username, password } = req.body;
 
     if (!username || !password) {
-        return res.status(400).json({ message: "Please Provide" })
+        return res.status(400).json({ message: "Please Provide username or password" })
     }
 
     try {
@@ -57,7 +57,7 @@ const register = async (req, res) => {
 
         await newUser.save();
 
-        res.status(httpStatus.CREATED).json({ message: "User Registered" })
+        res.status(httpStatus.CREATED).json({ message: "User Registered successfully" })
 
     } catch (e) {
         res.json({ message: `Something went wrong ${e}` })
@@ -91,7 +91,7 @@ const addToHistory = async (req, res) => {
 
         await newMeeting.save();
 
-        res.status(httpStatus.CREATED).json({ message: "Added code to history" })
+        res.status(httpStatus.CREATED).json({ message: "Added Meeting status to history" })
     } catch (e) {
         res.json({ message: `Something went wrong ${e}` })
     }
